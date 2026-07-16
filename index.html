@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tanju Çınar · Gayrimenkul Danışmanı</title>
+<meta name="description" content="Tanju Çınar — Gayrimenkul Danışmanı, Dialog Meridyen. Satılık, Kiralık, Yatırım. Güvenilir ve şeffaf hizmet." />
+<meta name="theme-color" content="#0e0c0a" />
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Tanju Çınar · Gayrimenkul Danışmanı" />
+<meta property="og:description" content="Satılık • Kiralık • Yatırım — Güvenilir ve şeffaf hizmet. Dialog Meridyen." />
+<meta property="og:locale" content="tr_TR" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg:        #0e0c0a;
+    --bg-2:      #151210;
+    --card:      #17130f;
+    --card-edge: #2a2219;
+    --cream:     #f3ead9;
+    --muted:     #b3a58c;
+    --faint:     #8a7d68;
+    --gold:      #d6b26b;
+    --gold-2:    #b8894a;
+    --gold-glow: rgba(214,178,107,.35);
+    --wa:        #2bb673;
+    --shadow:    0 30px 80px -30px rgba(0,0,0,.85);
+    --ring-1:    #f5c14e;
+    --ring-2:    #e8683f;
+    --ring-3:    #c9377d;
+    --ring-4:    #7a3bb0;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { -webkit-text-size-adjust:100%; }
+
+  body {
+    font-family:'Manrope', system-ui, sans-serif;
+    background:var(--bg);
+    color:var(--cream);
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 18px;
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+
+  /* ---- Ambient background ---- */
+  .atmosphere {
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(60% 45% at 50% -8%, rgba(214,178,107,.16), transparent 60%),
+      radial-gradient(45% 40% at 12% 110%, rgba(184,137,74,.14), transparent 60%),
+      radial-gradient(40% 35% at 100% 40%, rgba(122,59,176,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  .grain {
+    position:fixed; inset:-50%; z-index:0; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 8s steps(6) infinite;
+  }
+  @keyframes grain {
+    0%{transform:translate(0,0)} 20%{transform:translate(-6%,4%)}
+    40%{transform:translate(4%,-6%)} 60%{transform:translate(-4%,-4%)}
+    80%{transform:translate(6%,6%)} 100%{transform:translate(0,0)}
+  }
+
+  /* ---- Card ---- */
+  .card {
+    position:relative; z-index:1;
+    width:100%; max-width:420px;
+    background:linear-gradient(180deg, rgba(35,28,21,.72), rgba(18,15,12,.92));
+    border:1px solid var(--card-edge);
+    border-radius:30px;
+    padding:38px 30px 30px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(6px);
+    overflow:hidden;
+  }
+  .card::before {
+    content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+    background:linear-gradient(145deg, rgba(214,178,107,.55), transparent 35%, transparent 70%, rgba(214,178,107,.22));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    pointer-events:none;
+  }
+
+  .fade { opacity:0; transform:translateY(14px); animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes rise { to { opacity:1; transform:none; } }
+
+  /* ---- Brand row ---- */
+  .brand {
+    display:flex; align-items:center; gap:8px;
+    font-size:11px; letter-spacing:.32em; text-transform:uppercase;
+    color:var(--faint); justify-content:center; margin-bottom:26px;
+  }
+  .brand .dot { width:5px; height:5px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px var(--gold-glow); }
+
+  /* ---- Avatar ---- */
+  .avatar-wrap { display:flex; justify-content:center; margin-bottom:20px; }
+  .ring {
+    width:132px; height:132px; border-radius:50%; padding:4px;
+    background:conic-gradient(from 210deg, var(--ring-1), var(--ring-2), var(--ring-3), var(--ring-4), var(--ring-1));
+    display:grid; place-items:center;
+    box-shadow:0 0 0 1px rgba(255,255,255,.06), 0 14px 40px -12px rgba(232,104,63,.5);
+    animation:spin 14s linear infinite;
+  }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .ring-inner {
+    width:100%; height:100%; border-radius:50%;
+    background:radial-gradient(120% 120% at 30% 20%, #2a2117, #100d0a);
+    border:3px solid var(--bg);
+    display:grid; place-items:center;
+    animation:spin 14s linear infinite reverse;
+  }
+  .monogram {
+    font-family:'Fraunces', serif; font-weight:500; font-size:46px;
+    background:linear-gradient(160deg, #f6e4bd, var(--gold) 55%, var(--gold-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    letter-spacing:.02em;
+  }
+
+  /* ---- Identity ---- */
+  .name {
+    font-family:'Fraunces', serif; font-weight:500;
+    font-size:33px; line-height:1.08; text-align:center;
+    letter-spacing:-.01em; margin-top:4px;
+  }
+  .handle {
+    text-align:center; color:var(--gold); font-size:13.5px; font-weight:500;
+    letter-spacing:.04em; margin-top:7px;
+  }
+  .title {
+    text-align:center; color:var(--muted); font-size:14.5px;
+    margin-top:14px; font-weight:500;
+  }
+  .title b { color:var(--cream); font-weight:600; }
+
+  .divider {
+    height:1px; margin:24px auto; width:70%;
+    background:linear-gradient(90deg, transparent, var(--card-edge) 30%, var(--gold-2) 50%, var(--card-edge) 70%, transparent);
+    opacity:.7;
+  }
+
+  /* ---- Tags ---- */
+  .tags { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:8px; }
+  .tag {
+    font-size:12px; letter-spacing:.03em; color:var(--cream);
+    padding:7px 13px; border-radius:999px;
+    border:1px solid var(--card-edge);
+    background:linear-gradient(180deg, rgba(214,178,107,.10), rgba(214,178,107,.02));
+  }
+  .tag i { color:var(--gold); font-style:normal; }
+
+  .trust {
+    text-align:center; color:var(--faint); font-size:12.5px;
+    margin-top:14px; letter-spacing:.02em;
+  }
+
+  /* ---- Buttons ---- */
+  .actions { display:flex; flex-direction:column; gap:11px; margin-top:26px; }
+  .btn {
+    display:flex; align-items:center; gap:14px;
+    padding:15px 18px; border-radius:16px;
+    text-decoration:none; color:var(--cream);
+    border:1px solid var(--card-edge);
+    background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+    font-weight:600; font-size:15px; letter-spacing:.01em;
+    transition:transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s, background .25s, box-shadow .25s;
+    position:relative; overflow:hidden;
+  }
+  .btn:active { transform:scale(.98); }
+  @media (hover:hover) {
+    .btn:hover { transform:translateY(-2px); border-color:var(--gold-2); box-shadow:0 14px 34px -18px var(--gold-glow); }
+  }
+  .btn .ico {
+    width:42px; height:42px; flex:0 0 42px; border-radius:12px;
+    display:grid; place-items:center;
+    background:linear-gradient(160deg, rgba(214,178,107,.16), rgba(214,178,107,.04));
+    border:1px solid var(--card-edge);
+  }
+  .btn .ico svg { width:20px; height:20px; }
+  .btn .txt { display:flex; flex-direction:column; line-height:1.25; }
+  .btn .txt small { font-weight:500; font-size:11.5px; color:var(--faint); letter-spacing:.02em; }
+  .btn .arrow { margin-left:auto; color:var(--faint); transition:transform .25s, color .25s; }
+  @media (hover:hover){ .btn:hover .arrow { transform:translateX(4px); color:var(--gold); } }
+
+  .btn.primary {
+    background:linear-gradient(120deg, var(--gold), var(--gold-2));
+    border-color:transparent; color:#241a0c;
+  }
+  .btn.primary .ico { background:rgba(36,26,12,.14); border-color:rgba(36,26,12,.15); }
+  .btn.primary .ico svg { stroke:#241a0c; }
+  .btn.primary .txt small { color:rgba(36,26,12,.62); }
+  .btn.primary .arrow { color:rgba(36,26,12,.55); }
+  @media (hover:hover){ .btn.primary:hover .arrow{ color:#241a0c; } }
+
+  .btn.wa .ico { background:rgba(43,182,115,.14); border-color:rgba(43,182,115,.28); }
+  .btn.wa .ico svg { fill:var(--wa); }
+
+  .icon-stroke { stroke:var(--gold); stroke-width:1.7; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* ---- Save contact ---- */
+  .save {
+    margin-top:20px;
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    width:100%; cursor:pointer;
+    padding:15px; border-radius:16px;
+    border:1px dashed var(--gold-2);
+    background:transparent; color:var(--gold);
+    font-family:'Manrope', sans-serif; font-weight:600; font-size:14.5px; letter-spacing:.03em;
+    transition:background .25s, transform .2s;
+  }
+  .save:active { transform:scale(.98); }
+  @media (hover:hover){ .save:hover { background:linear-gradient(180deg, rgba(214,178,107,.10), rgba(214,178,107,.02)); } }
+  .save svg { width:19px; height:19px; }
+
+  /* ---- Footer ---- */
+  .foot {
+    text-align:center; margin-top:24px; color:var(--faint);
+    font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  }
+  .foot a { color:var(--gold); text-decoration:none; }
+
+  /* toast */
+  .toast {
+    position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(30px);
+    background:linear-gradient(120deg, var(--gold), var(--gold-2)); color:#241a0c;
+    padding:12px 20px; border-radius:999px; font-weight:600; font-size:14px;
+    box-shadow:0 18px 40px -14px rgba(214,178,107,.6);
+    opacity:0; pointer-events:none; transition:.35s cubic-bezier(.2,.7,.2,1); z-index:50;
+  }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion:reduce){
+    .ring, .ring-inner, .grain { animation:none; }
+    .fade { animation:none; opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="atmosphere"></div>
+  <div class="grain"></div>
+
+  <main class="card">
+    <div class="brand fade" style="animation-delay:.05s">
+      <span class="dot"></span> Dialog Meridyen <span class="dot"></span>
+    </div>
+
+    <div class="avatar-wrap fade" style="animation-delay:.12s">
+      <div class="ring"><div class="ring-inner"><span class="monogram">TÇ</span></div></div>
+    </div>
+
+    <h1 class="name fade" style="animation-delay:.2s">Tanju Çınar</h1>
+    <div class="handle fade" style="animation-delay:.26s">@tanjucinargm</div>
+    <p class="title fade" style="animation-delay:.32s">🏡 <b>Gayrimenkul Danışmanı</b><br/>Dialog Meridyen</p>
+
+    <div class="divider fade" style="animation-delay:.38s"></div>
+
+    <div class="tags fade" style="animation-delay:.42s">
+      <span class="tag"><i>◆</i> Satılık</span>
+      <span class="tag"><i>◆</i> Kiralık</span>
+      <span class="tag"><i>◆</i> Yatırım</span>
+    </div>
+    <p class="trust fade" style="animation-delay:.48s">🤝 Güvenilir ve şeffaf hizmet</p>
+
+    <nav class="actions">
+      <a class="btn primary fade" style="animation-delay:.54s" href="tel:+905359810374">
+        <span class="ico"><svg viewBox="0 0 24 24"><path class="icon-stroke" d="M4 5c0 8.3 6.7 15 15 15 .9 0 1.7-.4 2-1.3l.6-1.9c.2-.7-.1-1.5-.8-1.8l-3-1.3c-.6-.3-1.3-.1-1.7.4l-1 1.2A12 12 0 0 1 9 9l1.2-1c.5-.4.7-1.1.4-1.7L9.3 3.3C9 2.6 8.2 2.3 7.5 2.5L5.6 3.1C4.7 3.4 4 4.2 4 5Z"/></svg></span>
+        <span class="txt">Ara<small>+90 535 981 03 74</small></span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="btn wa fade" style="animation-delay:.6s" href="https://wa.me/905359810374?text=Merhaba%20Tanju%20Bey%2C%20gayrimenkul%20hizmetleriniz%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.3-.5c.1-.2 0-.3 0-.5l-.7-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 8.7c0 1.7 1.2 3.3 1.4 3.5s2.4 3.7 5.8 5c.8.3 1.5.5 2 .7.8.2 1.6.2 2.2.1.7-.1 1.4-.6 1.6-1.1s.2-1 .2-1.1-.2-.2-.4-.3Z"/></svg></span>
+        <span class="txt">WhatsApp<small>Anında mesaj gönder</small></span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="btn fade" style="animation-delay:.66s" href="https://www.instagram.com/tanjucinargm" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect class="icon-stroke" x="3.5" y="3.5" width="17" height="17" rx="5"/><circle class="icon-stroke" cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1.15" fill="var(--gold)"/></svg></span>
+        <span class="txt">Instagram<small>@tanjucinargm</small></span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="btn fade" style="animation-delay:.72s" href="https://www.dialogturkiye.com" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle class="icon-stroke" cx="12" cy="12" r="8.5"/><path class="icon-stroke" d="M3.5 12h17M12 3.5c2.5 2.4 2.5 14.6 0 17M12 3.5c-2.5 2.4-2.5 14.6 0 17"/></svg></span>
+        <span class="txt">Web Sitesi<small>www.dialogturkiye.com</small></span>
+        <span class="arrow">→</span>
+      </a>
+    </nav>
+
+    <button class="save" id="saveBtn">
+      <svg viewBox="0 0 24 24"><path class="icon-stroke" style="stroke:var(--gold)" d="M12 5v14M5 12h14"/></svg>
+      Rehbere Ekle · Kişi Kartı
+    </button>
+
+    <p class="foot fade" style="animation-delay:.8s">Dijital Kartvizit · <a href="https://www.dialogturkiye.com" target="_blank" rel="noopener">Dialog Türkiye</a></p>
+  </main>
+
+  <div class="toast" id="toast">Kişi kartı indirildi ✓</div>
+
+<script>
+  const vcard = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Çınar;Tanju;;;",
+    "FN:Tanju Çınar",
+    "ORG:Dialog Meridyen",
+    "TITLE:Gayrimenkul Danışmanı",
+    "TEL;TYPE=CELL,VOICE:+905359810374",
+    "TEL;TYPE=WhatsApp:+905359810374",
+    "URL:https://www.dialogturkiye.com",
+    "X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/tanjucinargm",
+    "NOTE:Satılık • Kiralık • Yatırım — Güvenilir ve şeffaf hizmet.",
+    "END:VCARD"
+  ].join("\r\n");
+
+  const toast = document.getElementById("toast");
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(()=>toast.classList.remove("show"), 2600);
+  }
+
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    const blob = new Blob([vcard], { type:"text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "Tanju-Cinar.vcf";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 1500);
+    showToast("Kişi kartı indirildi ✓");
+  });
+</script>
+</body>
+</html>

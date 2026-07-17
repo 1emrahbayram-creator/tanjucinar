@@ -100,15 +100,16 @@
   .fade { opacity:0; transform:translateY(14px); animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
   @keyframes rise { to { opacity:1; transform:none; } }
 
-  /* ---- Brand row ---- */
-  .brand {
-    display:flex; align-items:center; gap:8px;
-    font-size:11px; letter-spacing:.32em; text-transform:uppercase;
-    color:var(--muted); justify-content:center; margin-bottom:26px; font-weight:600;
+  /* ---- Brand logo ---- */
+  .logo-wrap { display:flex; justify-content:center; margin-bottom:14px; }
+  .brand-logo {
+    width:112px; height:auto; display:block;
+    filter:drop-shadow(0 8px 20px rgba(0,0,0,.45));
   }
-  .brand .dot { width:6px; height:6px; border-radius:50%; }
-  .brand .dot.m { background:var(--magenta); box-shadow:0 0 10px var(--glow); }
-  .brand .dot.c { background:var(--cyan); box-shadow:0 0 10px rgba(41,171,226,.45); }
+  .brand-branch {
+    text-align:center; font-size:10.5px; letter-spacing:.42em; text-transform:uppercase;
+    color:var(--muted); font-weight:600; margin:0 0 24px;
+  }
 
   /* ---- Avatar ---- */
   .avatar-wrap { display:flex; justify-content:center; margin-bottom:20px; }
@@ -257,9 +258,10 @@
   <div class="grain"></div>
 
   <main class="card">
-    <div class="brand fade" style="animation-delay:.05s">
-      <span class="dot m"></span> Dialog Meridyen <span class="dot c"></span>
+    <div class="logo-wrap fade" style="animation-delay:.05s">
+      <img class="brand-logo" src="dialog-logo.png" alt="Dialog" width="112" />
     </div>
+    <div class="brand-branch fade" style="animation-delay:.09s">Meridyen</div>
 
     <div class="avatar-wrap fade" style="animation-delay:.12s">
       <div class="ring"><div class="ring-inner"><span class="monogram">TÇ</span></div></div>
